@@ -38,10 +38,10 @@ public class SwerveSubsystem extends SubsystemBase {
         }
     }
  
-    public void drive(double forward, double strafe, double rotate, boolean relativity) {
+    public void drive(double forward, double strafe, double rotate, boolean relativity, double speed) {
         swerveDrive.drive(
-            new Translation2d(forward * 0.75, strafe * 0.75),
-            rotate * 1.5,
+            new Translation2d(forward * speed, strafe * speed),
+            rotate * 2.5,
             relativity,  // Robot-relative
             false   // Closed-loop velocity control
         );

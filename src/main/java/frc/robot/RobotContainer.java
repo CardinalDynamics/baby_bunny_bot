@@ -8,6 +8,8 @@ import frc.robot.subsystems.SwerveSubsystem;
  
 public class RobotContainer {
  
+    private boolean isToggled = false;
+
     private final SwerveSubsystem swerve =
         new SwerveSubsystem();
  
@@ -15,7 +17,9 @@ public class RobotContainer {
         new CommandXboxController(0);
  
     public Command getAutonomousCommand() {
-        return Commands.none();
+        return Commands.run(() -> swerve.drive(0.5, 0.0, 0.0, true, 1.0), swerve)
+        .withTimeout(1.5)
+        .andThen(() -> swerve.drive(0.0, 0.0, 0.0, true, 0.0), swerve);
     }
 
     public RobotContainer() {
@@ -25,10 +29,14 @@ public class RobotContainer {
                 -xbox.getLeftY(),
                 -xbox.getLeftX(),
                 -xbox.getRightX(),
-                xbox.a().getAsBoolean()
+                isToggled,
+                xbox.b().getAsBoolean() ? 2: 0.5
             ))
         );
- 
+        
+        xbox.a().onTrue(
+            Commands.runOnce(() -> isToggled = !isToggled)
+        );
         xbox.y().onTrue(
             Commands.runOnce(swerve::zeroGyro, swerve)
         );
